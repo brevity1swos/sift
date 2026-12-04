@@ -1,14 +1,14 @@
-//! `sift export --format json` — schema-stable session export for agx,
+//! `sift export --format json` — session export for agx,
 //! eval harnesses, and other downstream consumers. The "agent-as-user"
 //! reframe (Phase 1.7) makes this the primary contract sift publishes:
 //! the agent parses this JSON to answer "what did you do this session?"
 //! questions, and external tools build dashboards on top of it.
 //!
-//! Stability commitment: anything inside `sift_export_version: 1`
-//! shapes is frozen. New fields may be added (consumers must tolerate
-//! unknown fields per `#[serde(default)]`). Removing a field, changing
-//! a field's type, or changing a field's semantics requires bumping the
-//! version integer. Documented in `docs/export-schema.md`.
+//! The schema is experimental: the stability commitment was dropped on
+//! 2026-12-04 under the ROADMAP 1.7.2 kill criterion, since no consumer
+//! shipped against it within 6 months. Bump `sift_export_version` on
+//! breaking changes where practical. Documented in
+//! `docs/export-schema.md`.
 
 use std::collections::BTreeMap;
 use std::path::PathBuf;

@@ -457,10 +457,12 @@ without scrolling the transcript or running a coarse `git diff`.
       from "deferred per rule 5" to a paired entry: agx-side row
       stays open ("agx ships overlay rendering"), sift-side row
       closes ("sift publishes export + state").
-- [ ] Kill criterion: if no consumer (agx overlay, eval script,
+- [x] Kill criterion: if no consumer (agx overlay, eval script,
       third-party) ships against this schema within 6 months, drop
       the schema-stability commitment and downgrade the export to
-      experimental.
+      experimental. **Triggered 2026-12-04:** no consumer shipped
+      within 6 months of the 2026-06-06 publication;
+      `docs/export-schema.md` now marks the schema experimental.
 
 **1.7.3 — `sift accept --by-commit <ref>`** (close the git/sift grain gap)
 - [x] New subcommand variant. Default ref: `HEAD`.
@@ -555,7 +557,7 @@ their roles in the user's workflow are now clearly stacked.
 
 - If `sift export --format json` finds no consumer in 6 months,
   drop the schema-stability commitment (subplan 1.7.2 kill
-  criterion).
+  criterion). Triggered 2026-12-04; the schema is experimental.
 - If `sift accept --by-commit` is unused after the first 3
   releases that ship it, drop it; it was workflow theater rather
   than friction relief.
