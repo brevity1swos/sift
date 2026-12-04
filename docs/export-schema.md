@@ -1,22 +1,26 @@
 # `sift export --format json` schema reference
 
-The contract `sift` publishes for downstream consumers (agx overlay
-rendering, eval harnesses, third-party tools, the assistant when
-asked "show me the full ledger of this session"). Versioned via the
+The JSON shape `sift export --format json` emits for downstream tools
+(agx overlay rendering, eval harnesses, third-party tools, the assistant
+when asked "show me the full ledger of this session"). Versioned via the
 `sift_export_version` integer at the top level.
 
-## Stability commitment
+## Status: experimental
 
-- **Within a major version**, sift will not change the meaning or
-  type of any field documented here. New fields may be added; consumers
-  must tolerate unknown fields (`#[serde(default)]` or equivalent).
-- **Removing a field, changing a field's type, or changing a field's
-  semantics requires bumping `sift_export_version`.** Bumping is
-  accompanied by an entry in `CHANGELOG.md` (when one exists) and a
-  parallel update to this document.
-- Consumers **must** check the version field. If
-  `sift_export_version` exceeds the major version they recognize,
-  they should refuse rather than guess at semantics.
+This schema is **experimental**. sift shipped it with a stability
+commitment and a kill criterion (ROADMAP subplan 1.7.2): if no consumer
+shipped against it within 6 months, the commitment would be dropped.
+No consumer had shipped when the window closed, so as of 2026-12-04
+the commitment is withdrawn.
+
+- Fields may be added, renamed, removed, or change meaning in any sift
+  release. Breaking changes are still noted in `CHANGELOG.md`, and sift
+  still bumps `sift_export_version` when it can do so cheaply, but no
+  longer guarantees it.
+- If you build against this schema, pin the sift version you tested
+  with and tolerate unknown fields (`#[serde(default)]` or equivalent).
+- A consumer that ships and needs stability is the signal to restore the
+  commitment: open an issue naming it.
 
 ## Top-level shape (`sift_export_version: 1`)
 
