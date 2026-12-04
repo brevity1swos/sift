@@ -1,13 +1,14 @@
 //! Full-turn integration test: session-start → user-prompt → pre-tool × 2
 //! → post-tool × 2 → accept all → stop.
 
+mod common;
+
 use assert_cmd::Command;
 use std::fs;
 use tempfile::TempDir;
 
 fn hook(_td: &TempDir, cmd: &str, event: &serde_json::Value) {
-    Command::cargo_bin("sift-hook")
-        .unwrap()
+    common::sift_hook()
         .arg(cmd)
         .write_stdin(event.to_string())
         .assert()
@@ -67,8 +68,7 @@ fn full_turn_with_two_writes_then_accept_all() {
         .stdout(predicates::str::contains("accepted 2"));
 
     // Stop hook writes summary to stderr.
-    let out = Command::cargo_bin("sift-hook")
-        .unwrap()
+    let out = common::sift_hook()
         .arg("stop")
         .write_stdin(init.to_string())
         .assert()

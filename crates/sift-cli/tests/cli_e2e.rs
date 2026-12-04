@@ -1,5 +1,7 @@
 //! End-to-end integration tests for the sift CLI binary.
 
+mod common;
+
 use assert_cmd::Command;
 use std::fs;
 use tempfile::TempDir;
@@ -7,8 +9,7 @@ use tempfile::TempDir;
 /// Start a session in a temp dir by invoking the hook binary.
 fn start_session(td: &TempDir) {
     let event = serde_json::json!({ "cwd": td.path() });
-    Command::cargo_bin("sift-hook")
-        .unwrap()
+    common::sift_hook()
         .arg("session-start")
         .write_stdin(event.to_string())
         .assert()
@@ -24,15 +25,13 @@ fn write_via_hook(td: &TempDir, filename: &str, content: &[u8]) -> std::path::Pa
         "tool_input": { "file_path": target.to_str().unwrap() },
         "tool_use_id": format!("tid_{filename}")
     });
-    Command::cargo_bin("sift-hook")
-        .unwrap()
+    common::sift_hook()
         .arg("pre-tool")
         .write_stdin(evt.to_string())
         .assert()
         .success();
     fs::write(&target, content).unwrap();
-    Command::cargo_bin("sift-hook")
-        .unwrap()
+    common::sift_hook()
         .arg("post-tool")
         .write_stdin(evt.to_string())
         .assert()
@@ -685,8 +684,7 @@ fn bump_turn(td: &TempDir) {
         "hook_event_name": "UserPromptSubmit",
         "prompt": "next"
     });
-    Command::cargo_bin("sift-hook")
-        .unwrap()
+    common::sift_hook()
         .arg("user-prompt")
         .write_stdin(event.to_string())
         .assert()
