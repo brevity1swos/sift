@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.2] - 2026-12-10
+
+### Bug Fixes
+
+- *(test)* Locate sift-hook without assert_cmd's target-dir guess ([#5](https://github.com/brevity1swos/sift/pull/5))
+Cargo sets CARGO_BIN_EXE_<name> only for the crate under test, so the sift-cli e2e tests fell back to assert_cmd guessing the target dir from the test executable path. The build-dir layout in Rust 1.100 moves test executables under target/<profile>/build/<pkg>/<hash>/out/, which broke that guess and every test that spawns sift-hook. Walk up from the test executable to the directory holding the binary instead.
+
+### Miscellaneous
+
+- Ship license texts in each published crate ([#8](https://github.com/brevity1swos/sift/pull/8))
+cargo package only takes files from a crate's own directory, so siftcore, sift-hook, sift-tui and sift-render were published without the root LICENSE-MIT and LICENSE-APACHE. Symlink both into every crate; cargo resolves the links and packages the file contents.
+
+
 ## [0.1.1] - 2026-06-19
 
 ### Bug Fixes
